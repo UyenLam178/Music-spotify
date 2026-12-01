@@ -15,6 +15,7 @@ import {
   IconPlus,
   IconHeart,
   IconHistory,
+  IconFeed,
 } from "../Common/Icons";
 
 import LanguageSwitcher from "../Common/LanguageSwitcher";
@@ -164,6 +165,11 @@ export default function Sidebar({ open = false, onClose }) {
             <IconHistory />
             <span>{t("history.title")}</span>
           </NavLink>
+
+          <NavLink to="/feed" className={navItemClass}>
+            <IconFeed />
+            <span>{t("post.feedNav")}</span>
+          </NavLink>
         </nav>
 
         {user?.role === Role.ARTIST && (
@@ -172,6 +178,10 @@ export default function Sidebar({ open = false, onClose }) {
               <NavLink to="/artist-studio" className={navItemClass}>
                 <IconLibrary />
                 <span>{t("studio.title")}</span>
+              </NavLink>
+              <NavLink to="/my-posts" className={navItemClass}>
+                <IconFeed />
+                <span>{t("post.myPostsNav")}</span>
               </NavLink>
             </nav>
         )}

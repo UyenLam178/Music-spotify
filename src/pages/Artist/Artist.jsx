@@ -10,6 +10,7 @@ import { useAuth } from "../../context/AuthContext";
 import { extractErrorMessage } from "../../services/api";
 import { IconPlay } from "../../components/Common/Icons";
 import PublicPlaylistsSection from "../../components/Profile/PublicPlaylistsSection";
+import ArtistPostsTab from "../../components/Post/ArtistPostsTab";
 
 export default function Artist() {
     const { t } = useTranslation();
@@ -19,6 +20,7 @@ export default function Artist() {
     const [artist, setArtist] = useState(null);
 
     const [error, setError] = useState("");
+    const [tab, setTab] = useState("songs"); // songs | posts
 
     useEffect(() => {
         if (!isAuthenticated) return undefined;
@@ -71,9 +73,26 @@ export default function Artist() {
                 </button>
             </div>
 
-            {topSongs.length === 0 && <p className="sb-hint">{t("artist.noSongs")}</p>}
+            <div className="post-tabs" role="tablist">
+                {["songs", "posts"].map((k) => (
+                    <button
+                        key={k}
+                        type="button"
+                        role="tab"
+                        aria-selected={tab === k}
+                        className={`post-tab${tab === k ? " active" : ""}`}
+                        onClick={() => setTab(k)}
+                    >
+                        {k === "songs" ? t("post.tabSongs") : t("post.tabPosts")}
+                    </button>
+                ))}
+            </div>
 
-            {topSongs.length > 0 && (
+            {tab === "posts" && <ArtistPostsTab artistId={artist.id} />}
+
+            {tab === "songs" && topSongs.length === 0 && <p className="sb-hint">{t("artist.noSongs")}</p>}
+
+            {tab === "songs" && topSongs.length > 0 && (
                 <section className="section">
                     <div className="section-head">
                         <h2>{t("artist.topSongs")}</h2>
@@ -87,7 +106,7 @@ export default function Artist() {
             )}
 
             {/* Playlist công khai của nghệ sĩ (chỉ những playlist nghệ sĩ đã để công khai) */}
-            <PublicPlaylistsSection userId={artist.id} variant="page" />
+            {tab === "songs" && <PublicPlaylistsSection userId={artist.id} variant="page" />}
         </div>
     );
 }

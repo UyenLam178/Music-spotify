@@ -19,6 +19,8 @@ import History from "./pages/History/History";
 import Profile from "./pages/Profile/Profile";
 import Admin from "./pages/Admin/Admin";
 import ArtistStudio from "./pages/ArtistStudio/ArtistStudio";
+import Feed from "./pages/Feed/Feed";
+import MyPosts from "./pages/MyPosts/MyPosts";
 import { Role } from "./utils/enums";
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
@@ -65,6 +67,7 @@ function App() {
                 <Route path="/artist/:id" element={<Artist />} />
                 <Route path="/song/:id" element={<Song />} />
                 <Route path="/history" element={<History />} />
+                <Route path="/feed" element={<Feed />} />
                 <Route
                     path="/profile"
                     element={
@@ -86,6 +89,14 @@ function App() {
                     element={
                       <ProtectedRoute roles={[Role.ARTIST]}>
                         <ArtistStudio />
+                      </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/my-posts"
+                    element={
+                      <ProtectedRoute roles={[Role.ARTIST]}>
+                        <MyPosts />
                       </ProtectedRoute>
                     }
                 />

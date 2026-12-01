@@ -142,3 +142,24 @@ export const IconNowPlaying = (p) => (
     <path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m1 2v12h10V6zm12 0v12h4V6zm-9 3h4v4H7z" />
   </svg>
 );
+
+export const IconEdit = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z" />
+  </svg>
+);
+export const IconTrash = (p) => (
+  <svg {...base} {...p}>
+    <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z" />
+  </svg>
+);
+export const IconImage = (p) => (
+  <svg {...base} {...p}>
+    <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z" />
+  </svg>
+);
+export const IconFeed = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 4h13a1 1 0 0 1 1 1v3h2a1 1 0 0 1 1 1v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1zm2 4v2h8V8zm0 4v2h8v-2z" />
+  </svg>
+);
