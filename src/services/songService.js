@@ -7,9 +7,7 @@ import { Role } from "../utils/enums";
 // ============================================================================
 // songService.js — nghe nhạc, tìm kiếm, trang nghệ sĩ, nghe gần đây
 //
-// Chỉ người đã đăng nhập (USER / ARTIST / ADMIN) mới xem và nghe được nhạc.
-// Chưa có album / trending / nghệ sĩ nổi bật riêng nên trang chủ được dựng từ
-// danh sách các bài đã phát hành.
+// Chỉ người đã đăng nhập (USER / ARTIST / ADMIN) mới xem và nghe
 // ============================================================================
 
 const PAGE_SIZE = 50; // tối đa 50 bài mỗi trang
